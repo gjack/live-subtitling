@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voxtral Live Subtitling</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Voxtral Live Subtitling</h1>
+    </header>
+
+    <!-- ── Realtime section ── -->
+    <section class="panel" id="realtime-panel">
+      <div class="section-header">
+        <h2>Realtime Subtitling</h2>
+        <span class="status-badge" id="status-badge">idle</span>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-start" class="btn btn-primary">Start</button>
+        <button id="btn-stop" class="btn btn-secondary" disabled>Stop</button>
+        <button id="btn-clear" class="btn btn-ghost">Clear</button>
+
+        <label class="latency-label">
+          Latency:
+          <select id="latency-select">
+            <option value="fast">Fast (240ms)</option>
+            <option value="balanced" selected>Balanced (480ms)</option>
+            <option value="accurate">Accurate (2.4s)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="subtitle-area" id="subtitle-area">
+        <span class="partial" id="partial-text"></span>
+      </div>
+
+      <div class="transcript-panel" id="transcript-panel">
+        <p class="placeholder">Finalized transcript segments will appear here…</p>
+      </div>
+
+      <div class="transcript-actions">
+        <button id="btn-copy" class="btn btn-ghost" disabled>Copy transcript</button>
+        <button id="btn-download" class="btn btn-ghost" disabled>Download .txt</button>
+      </div>
+    </section>
+
+    <hr class="divider" />
+
+    <!-- ── Offline section ── -->
+    <section class="panel" id="offline-panel">
+      <h2>File Transcription</h2>
+
+      <div class="upload-row">
+        <input type="file" id="audio-file" accept="audio/*" />
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-label">
+          <input type="checkbox" id="opt-diarize" />
+          Speaker diarization
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="opt-words" />
+          Word timestamps
+        </label>
+        <label class="bias-label">
+          Context bias:
+          <input type="text" id="opt-bias" placeholder="Voxtral, Mistral, …" />
+        </label>
+      </div>
+
+      <div class="controls-row">
+        <button id="btn-transcribe" class="btn btn-primary">Transcribe</button>
+        <button id="btn-offline-clear" class="btn btn-ghost" style="display:none">Clear</button>
+        <span class="status-badge" id="offline-status-badge" style="display:none">processing…</span>
+      </div>
+
+      <div class="offline-results" id="offline-results"></div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
